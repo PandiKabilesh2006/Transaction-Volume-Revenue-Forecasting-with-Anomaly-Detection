@@ -1,0 +1,64 @@
+{
+    "project": "Transaction Volume and Revenue Forecasting",
+    "model_type": "XGBoost",
+    "targets": [
+        "TransactionVolume",
+        "Revenue"
+    ],
+    "feature_columns": [
+        "TransactionVolume_lag_1",
+        "TransactionVolume_lag_7",
+        "TransactionVolume_lag_14",
+        "TransactionVolume_lag_28",
+        "TransactionVolume_rolling_mean_7",
+        "TransactionVolume_rolling_mean_14",
+        "Revenue_lag_1",
+        "Revenue_lag_7",
+        "Revenue_lag_14",
+        "Revenue_lag_28",
+        "Revenue_rolling_mean_7",
+        "Revenue_rolling_mean_14",
+        "DayOfWeek",
+        "Month",
+        "DayOfMonth",
+        "IsWeekend"
+    ],
+    "training_start": "2009-12-29",
+    "training_end": "2011-12-09",
+    "training_observations": 711,
+    "forecasting_method": "Joint recursive forecasting",
+    "forecast_horizon": 30,
+    "configurations": {
+        "TransactionVolume": {
+            "n_estimators": 600,
+            "max_depth": 2,
+            "learning_rate": 0.025,
+            "min_child_weight": 5,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "reg_alpha": 0.5,
+            "reg_lambda": 3
+        },
+        "Revenue": {
+            "n_estimators": 500,
+            "max_depth": 3,
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "reg_alpha": 0.1,
+            "reg_lambda": 1
+        }
+    },
+    "test_metrics": {
+        "TransactionVolume": {
+            "MAE": 14.37,
+            "RMSE": 18.56,
+            "WAPE": 14.8
+        },
+        "Revenue": {
+            "MAE": 14274.22,
+            "RMSE": 31458.35,
+            "WAPE": 25.35
+        }
+    }
+}
